@@ -40,3 +40,5 @@ Built by Tally & Spine. [See a working florist quote calculator](https://tallyan
 ## Client review sheet
 
 [Download checkout.html](https://github.com/heyimjames/price-break-check/releases/latest/download/checkout.html) and open it in any modern browser. Change the three inputs, print the comparison and mark the rule you want. The calculation works offline. Nothing is sent to a server. The optional delivery link opens a separate online example with default values.
+
+[Run the boundary test against a Django quote endpoint or a Python function](python/README.md).
