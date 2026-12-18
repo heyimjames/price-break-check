@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When ten costs less than nine | Tally &amp; Spine</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f3eb;color:#172f2a;margin:5vw auto;padding:0 5%;max-width:870px;font:17px/1.45 system-ui}
+header,footer{border-top:1px solid;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;flex-wrap:wrap}h1{font:normal clamp(42px,7vw,76px)/1 Georgia;letter-spacing:-.05em;margin:28px 0}form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}label{font-size:14px}input,button{font:inherit;padding:12px;border:1px solid #70807a;color:inherit;background:none}input{margin-top:5px;width:100%;font-size:20px}button{cursor:pointer;background:#172f2a;color:white}a{color:inherit}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:13px 4px;text-align:right;border-bottom:1px solid #a4aba6}th:first-child,td:first-child{text-align:left}th{font-size:13px}tr:nth-child(2) td{background:#d5edbd}output{display:block;margin:24px 0;font:26px/1.2 Georgia;color:#923009}small{font-size:13px}footer{margin-top:36px}@media(max-width:520px){body{font-size:14px}form{grid-template-columns:1fr 1fr}td{overflow-wrap:anywhere}table{table-layout:fixed}th:first-child{width:17%}}@media print{button,footer{display:none}body{margin:0}}
+</style>
+<header><strong>Tally &amp; Spine</strong><small>Checkout test sheet &nbsp; / &nbsp; 01</small></header>
+<h1>Is the extra item <i>free?</i></h1>
+<p>Check the total on either side of a bulk discount. Change the numbers, then print the agreed prices for the person building your checkout.</p>
+<form id="prices" onsubmit="return false">
+<label>Unit price (£)<input type="number" min=".01" max="99999" step=".01" required value="65"></label>
+<label>First discounted unit<input type="number" min="2" max="9999" required value="10"></label>
+<label>Discount (%)<input type="number" min="0" max="100" step=".01" required value="15"></label>
+</form>
+<output aria-live="polite"></output>
+<table><thead><tr><th>Qty</th><th>Whole order</th><th>From threshold</th></tr></thead><tbody></tbody></table>
+<p>Whole order discounts every item once the threshold is reached. The second option discounts only the qualifying item and those after it. Rounding happens once per subtotal. Delivery and tax are excluded.</p>
+<p>Agreed rule &nbsp; □ Whole order &nbsp; □ From threshold</p>
+<footer><button onclick="window.print()">Print or save PDF</button><a href="https://tallyandspine-tools.vercel.app/bulk-discount-calculator/?utm_source=github-release&amp;utm_medium=worksheet">Add delivery and share a comparison ↗</a></footer>
+<script>
+const form=document.querySelector('form'),rows=document.querySelector('tbody'),result=document.querySelector('output')
+const money=n=>'£'+(n/100).toFixed(2)
+function render(){
+rows.innerHTML=''
+if(!form.checkValidity()){result.textContent='Enter a positive price, a whole quantity of at least 2 and a discount between 0 and 100%.';return}
+const [price,q,r]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber)
+const p=Math.round(price*100),rate=10000-Math.round(r*100)
+const discount=n=>Math.floor((n*p*rate+5000)/10000)
+const before=(q-1)*p,diff=discount(q)-before
+result.textContent='With a whole-order discount, '+q+' items cost '+(diff===0?'the same as ':money(Math.abs(diff))+(diff<0?' less than ':' more than '))+(q-1)+'.'
+for(const n of [q-1,q,q+1]){
+const line=rows.insertRow()
+for(const v of [n,money(n<q?before:discount(n)),money(before+discount(n-q+1))])line.insertCell().textContent=v
+}
+}
+form.oninput=render
+render()
+</script></html>

@@ -12,7 +12,7 @@ A web studio quoting a bulk order at £65 per item gets a curious result. At ten
 
 ## Test your own checkout
 
-Run `node demo.mjs` and `node --test check.test.mjs` with Node 20 or newer. No packages to install. All values are integer pennies or cents.
+Run `node demo.mjs` and `node --test *.test.mjs` with Node 20 or newer. No packages to install. All values are integer pennies or cents.
 
 In your own tests, pass a synchronous function that returns the final cost for a quantity. Include delivery, discounts and taxes if they affect the final bill.
 
@@ -36,3 +36,7 @@ Each check covers the quantity before, at and after the break. A positive drop i
 4. Keep the agreed totals as regression tests.
 
 Built by Tally & Spine. [See a working florist quote calculator](https://tallyandspine-tools.vercel.app/website-quote-calculator/?utm_source=github&utm_medium=readme&utm_campaign=florist) or [commission a custom website calculator on Fiverr](https://www.fiverr.com/s/NedzwpZ).
+
+## Client review sheet
+
+[Download checkout.html](https://github.com/heyimjames/price-break-check/releases/latest/download/checkout.html) and open it in any modern browser. Change the three inputs, print the comparison and mark the rule you want. The calculation works offline. Nothing is sent to a server. The optional delivery link opens a separate online example with default values.
